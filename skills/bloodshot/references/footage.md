@@ -6,11 +6,11 @@ Keep the original sound, frame timestamps, orientation, pixel aspect and color t
 
 | Task | Blood entry point |
 |---|---|
-| Read recorded pictures inside a film | [VideoSource.plate](../../../src/host/io/video_plate.blood) borrows the encoded orientation; `oriented_plate` presents supported rotation and reflection upright. Keep the owner alive. [ExrPlateSource.open_pattern](../../../src/host/io/exr_plate.blood) opens a linear sequence lazily. |
-| Edit in code | [bloodshot.edit.Sequence](../../../src/edit/sequence.blood) has exact frame time and half-open source windows. [Operations](../../../src/edit/ops.blood) include insert, overwrite, split, trim, slip, lift and ripple delete. Track and clip indices belong to this revision. |
-| Freeze or retime | [SpeedRamp.compile](../../../src/edit/ramp.blood) takes local frame offsets starting at zero. Speeds are source frames per timeline frame. Linear speed gives quadratic source time. Check `source_at` at both boundaries. |
-| Nest and animate layers | [Comp](../../../src/stage/comp/stack.blood) is an ordered stack in pixels. [CompPlan](../../../src/stage/comp/plan.blood) compiles the graph. `Layer.source_ns` resolves source time. For a single flat group, use [Stage layers](graphics.md#panels-glass-and-light). |
-| Cut media, generators and tracked elements from JSON | Build the [project CLI](../../../src/cli/project.blood) below. |
+| Read recorded pictures inside a film | [VideoSource.plate](https://github.com/anomalyco/bloodshot/blob/dev/src/host/io/video_plate.blood) borrows the encoded orientation; `oriented_plate` presents supported rotation and reflection upright. Keep the owner alive. [ExrPlateSource.open_pattern](https://github.com/anomalyco/bloodshot/blob/dev/src/host/io/exr_plate.blood) opens a linear sequence lazily. |
+| Edit in code | [bloodshot.edit.Sequence](https://github.com/anomalyco/bloodshot/blob/dev/src/edit/sequence.blood) has exact frame time and half-open source windows. [Operations](https://github.com/anomalyco/bloodshot/blob/dev/src/edit/ops.blood) include insert, overwrite, split, trim, slip, lift and ripple delete. Track and clip indices belong to this revision. |
+| Freeze or retime | [SpeedRamp.compile](https://github.com/anomalyco/bloodshot/blob/dev/src/edit/ramp.blood) takes local frame offsets starting at zero. Speeds are source frames per timeline frame. Linear speed gives quadratic source time. Check `source_at` at both boundaries. |
+| Nest and animate layers | [Comp](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/comp/stack.blood) is an ordered stack in pixels. [CompPlan](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/comp/plan.blood) compiles the graph. `Layer.source_ns` resolves source time. For a single flat group, use [Stage layers](graphics.md#panels-glass-and-light). |
+| Cut media, generators and tracked elements from JSON | Build the [project CLI](https://github.com/anomalyco/bloodshot/blob/dev/src/cli/project.blood) below. |
 
 ## Use the Blood project CLI
 
@@ -54,9 +54,9 @@ On Metal, supply an unrotated `shot.mov` at 1920×1080, 60 fps, at least 120 pic
 ./target/project still target/pinned.json --at f45 -o target/pin.png
 ```
 
-`init` puts the clips end to end. `apply` moves the logo to the track above the movie, starting at zero. The pin path is relative to the project. `plate` names a **clip**: the [pin](../../../src/project/host/project_pin.blood) follows the displayed picture through trims and retimes. It does not inherit plate transforms. Check `pose.track_frame`, then the reference, fastest motion and both sides of each loss. `--preflight` checks the render plan without drawing.
+`init` puts the clips end to end. `apply` moves the logo to the track above the movie, starting at zero. The pin path is relative to the project. `plate` names a **clip**: the [pin](https://github.com/anomalyco/bloodshot/blob/dev/src/project/host/project_pin.blood) follows the displayed picture through trims and retimes. It does not inherit plate transforms. Check `pose.track_frame`, then the reference, fastest motion and both sides of each loss. `--preflight` checks the render plan without drawing.
 
-For [numbered PNG or JPEG renders](../../../docs/editing.md#import-a-numbered-image-sequence), use `project init frames/f_%04d.png --source-rate 25 -o target/cut.json` (`%d` and `####` also work). The `image_sequence` source reports gaps and size changes by frame number. Packaging, verification, hashes and preview checks include every frame.
+For [numbered PNG or JPEG renders](https://github.com/anomalyco/bloodshot/blob/dev/docs/editing.md#import-a-numbered-image-sequence), use `project init frames/f_%04d.png --source-rate 25 -o target/cut.json` (`%d` and `####` also work). The `image_sequence` source reports gaps and size changes by frame number. Packaging, verification, hashes and preview checks include every frame.
 
 Decode preserves alpha in linear `RGBA16F`. For deep macOS project output, use an exact canvas-size source with no crop, pan or scaling, unit tint and no active `fx.picture` to bypass the 8-bit UI target. Linux and Windows project layers bind as sRGB `RGBA8`. They honor PNG `sRGB`/`gAMA` but ignore ICC profiles; macOS uses system color management.
 
@@ -64,14 +64,14 @@ Decode preserves alpha in linear `RGBA16F`. For deep macOS project output, use a
 
 1. **Clock:** inspect presentation timestamps with `ffprobe -v error -select_streams v:0 -show_frames -show_entries frame=best_effort_timestamp,pts,duration -of csv shot.mov`. Keep integer ticks and the stream time base. Check duplicates, variable cadence and rotation before adjusting a path.
 2. **Model:** choose translation, similarity, affine or homography. Homography needs at least four well-distributed correspondences on one plane. `--adaptive` can reacquire using alternate references. For moving cloth try `--model surface`; for a curved label see `--model cylinder` and `--wall` in `track --help`.
-3. **Support:** [masks](../../../src/stage/tracking/support.blood) exclude unreliable matches. Inspect KLT tracks and [robust fits](../../../src/stage/tracking/estimate.blood) against withheld points. Reproject into final pixels. Split at cuts (`project landmarks shot.mov --rate 60` reports `"picture"` cuts alongside `"onset"` and `"beat"` audio cues, including on video-only clips; tune sensitivity with `--picture-threshold`). Set loss to `hide`, `hold` or `error`.
-4. **Occlusion:** a tracking mask controls the solve. Use a timed matte for foreground coverage. Inspect each cell of a [cloth mesh](../../../docs/cloth.md) for flips and stretch before lighting it.
+3. **Support:** [masks](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/tracking/support.blood) exclude unreliable matches. Inspect KLT tracks and [robust fits](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/tracking/estimate.blood) against withheld points. Reproject into final pixels. Split at cuts (`project landmarks shot.mov --rate 60` reports `"picture"` cuts alongside `"onset"` and `"beat"` audio cues, including on video-only clips; tune sensitivity with `--picture-threshold`). Set loss to `hide`, `hold` or `error`.
+4. **Occlusion:** a tracking mask controls the solve. Use a timed matte for foreground coverage. Inspect each cell of a [cloth mesh](https://github.com/anomalyco/bloodshot/blob/dev/docs/cloth.md) for flips and stretch before lighting it.
 
-**Track one feature in Blood.** Build equal-size [GaussianPyramid](../../../src/stage/tracking/pyramid.blood) inputs. [track_point(a, b, p, max_fb_px)](../../../src/stage/tracking/klt.blood) follows an 11×11 patch forward and back. The round-trip limit is in original pixels. A match has `src` and `dst`. Treat `.None` as lost: a flat patch, a single straight edge or an occluder can defeat the solve. `track_point_masked(a, b, TrackPointQuery { point, max_fb_px }, before, after)` adds `before` and `after` `TrackSupport` masks.
+**Track one feature in Blood.** Build equal-size [GaussianPyramid](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/tracking/pyramid.blood) inputs. [track_point(a, b, p, max_fb_px)](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/tracking/klt.blood) follows an 11×11 patch forward and back. The round-trip limit is in original pixels. A match has `src` and `dst`. Treat `.None` as lost: a flat patch, a single straight edge or an occluder can defeat the solve. `track_point_masked(a, b, TrackPointQuery { point, max_fb_px }, before, after)` adds `before` and `after` `TrackSupport` masks.
 
 ## Replace an object
 
-**For a mark on the solved plane**, start with the untreated full-frame movie from the pin lesson. Put a box around the mark in reference pixels (`x y width height`). Use [clone search](../../../src/project/cleanup/clone_search.blood) to find nearby clean texture:
+**For a mark on the solved plane**, start with the untreated full-frame movie from the pin lesson. Put a box around the mark in reference pixels (`x y width height`). Use [clone search](https://github.com/anomalyco/bloodshot/blob/dev/src/project/cleanup/clone_search.blood) to find nearby clean texture:
 
 ```sh
 ./target/project clone target/base.json --plate clip1 --track target/plane.json \
@@ -82,4 +82,4 @@ Inspect `suggestions` and the sampled `search.pictures`. Lower scores fit the su
 
 **For a larger replacement**, reconstruct the clean background from registered nearby exposures. Match the new object's support, lens and motion blur. Estimate light direction from an existing shadow and source size from its penumbra. Compare the receiver with and without the object. Restore hands, ledges and other foreground occluders.
 
-Filter premultiplied colors in linear light: `front + (1 − front alpha) × back`. For a key try [chroma_key](../../../src/stage/effects/chroma_key.blood), [matte_cleanup](../../../src/stage/effects/matte_cleanup.blood) and [light_wrap](../../../src/stage/effects/light_wrap.blood) in that order. Check the edge against black and white. Match [grain and color](grade.md) after the composite, then [check the decode](qa.md#inspect-the-decode).
+Filter premultiplied colors in linear light: `front + (1 − front alpha) × back`. For a key try [chroma_key](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/effects/chroma_key.blood), [matte_cleanup](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/effects/matte_cleanup.blood) and [light_wrap](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/effects/light_wrap.blood) in that order. Check the edge against black and white. Match [grain and color](grade.md) after the composite, then [check the decode](qa.md#inspect-the-decode).

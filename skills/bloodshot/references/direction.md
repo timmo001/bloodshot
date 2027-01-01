@@ -13,7 +13,7 @@ If identity matters across a cut, carry a notch, baseline, screen direction or s
 
 ## Set one clock
 
-Use [BeatGrid](../../../src/core/rhythm.blood) for a tempo or `frame_to_ns(frame, fps)` for an edit. Compute every boundary from its index. Repeatedly adding one rounded frame duration drifts. At 120 BPM, `beat_ns(3)` is the picture cue at 1,500,000,000 ns; `beat_s(3)` puts the tick at 1.5 s. `Seq.beat` labels the current cursor.
+Use [BeatGrid](https://github.com/anomalyco/bloodshot/blob/dev/src/core/rhythm.blood) for a tempo or `frame_to_ns(frame, fps)` for an edit. Compute every boundary from its index. Repeatedly adding one rounded frame duration drifts. At 120 BPM, `beat_ns(3)` is the picture cue at 1,500,000,000 ns; `beat_s(3)` puts the tick at 1.5 s. `Seq.beat` labels the current cursor.
 
 Schedule a track in the constructor, keep the `Prop` on the rig, and put `seq.compile_timeline()?` in the scene. Read it with `stage.at(prop.id, sample)` inside the painter.
 
@@ -35,7 +35,7 @@ Use `sample.t_ns` for continuous motion, including shutter taps. Declare actual 
 
 Plot a landmark at `f−2, f−1, f, f+1, f+2`. The relay covers 540 pt in one second as `540 u²`. It travels only 135 pt in the first half and **17.85 pt in the last frame**. Easing out before contact would take the force out of the hit.
 
-| Action | [Curve](../../../src/core/ease.blood) or [spring](../../../src/core/dsl.blood) | Inspect |
+| Action | [Curve](https://github.com/anomalyco/bloodshot/blob/dev/src/core/ease.blood) or [spring](https://github.com/anomalyco/bloodshot/blob/dev/src/core/dsl.blood) | Inspect |
 |---|---|---|
 | Arrive and read | `Ease.snap()`, `ExpoOut`, `CircOut`, `spring_snappy()` | First-frame jump and final stability |
 | Push, pan, leave | `Ease.whip()`, `spring_camera()`, `Ease.exit()` | Peak speed, exits through the edge |
@@ -46,9 +46,9 @@ Plot a landmark at `f−2, f−1, f, f+1, f+2`. The relay covers 540 pt in one s
 
 A cubic `Ease.Bezier` draws **time vs progress**. Where defined, endpoint slopes are `y1/x1` and `(1−y2)/(1−x2)`. Multiply by distance/duration to match speeds at a join.
 
-Separate the **route** from its **speed**. [PointTrack.compile](../../../src/core/anim/spatial.blood) builds an arc-length table. Spatial handles are offsets from the key. Temporal ease controls distance traveled. Use `compile_roving` to time intermediate keys by distance between two fixed keys. At a corner, compare incoming and outgoing velocities with `pose_side`.
+Separate the **route** from its **speed**. [PointTrack.compile](https://github.com/anomalyco/bloodshot/blob/dev/src/core/anim/spatial.blood) builds an arc-length table. Spatial handles are offsets from the key. Temporal ease controls distance traveled. Use `compile_roving` to time intermediate keys by distance between two fixed keys. At a corner, compare incoming and outgoing velocities with `pose_side`.
 
-For a held drawing under a moving camera, make `let cel = bloodshot.ExprTime.at(sample.t_ns).posterize_time(12u32, 1u32)`. Read [ScalarTrack](../../../src/core/anim/keyframes.blood) or `PointTrack` with `value_at_time(cel)`; sample the camera on the original clock. [ExprTime](../../../src/core/anim/expressions.blood) applies offsets and holds in call order. `loop_in` and `loop_out` operate outside the authored keys.
+For a held drawing under a moving camera, make `let cel = bloodshot.ExprTime.at(sample.t_ns).posterize_time(12u32, 1u32)`. Read [ScalarTrack](https://github.com/anomalyco/bloodshot/blob/dev/src/core/anim/keyframes.blood) or `PointTrack` with `value_at_time(cel)`; sample the camera on the original clock. [ExprTime](https://github.com/anomalyco/bloodshot/blob/dev/src/core/anim/expressions.blood) applies offsets and holds in call order. `loop_in` and `loop_out` operate outside the authored keys.
 
 **Stop the world under a live camera.** In `pkg/timeline/time_ramp.blood`, `timeline.TimeRamp.compile` binds output frames to source frames with signed rates. `exposure` maps the open, center and close through the ramp. Use `first_crossing` for a cue that fires once even if the source reverses.
 

@@ -1,6 +1,6 @@
 # Two shots you can change
 
-Use the repository root after [setup](../../../docs/setup.md). The [launcher](../../../scripts/bloodshot) finds films by short name. Both **Copper Relay** and **Celadon** ship in the film list, and both lessons generate all their inputs.
+Use the repository root after [setup](https://github.com/anomalyco/bloodshot/blob/dev/docs/setup.md). The [launcher](https://github.com/anomalyco/bloodshot/blob/dev/scripts/bloodshot) finds films by short name. Both **Copper Relay** and **Celadon** ship in the film list, and both lessons generate all their inputs.
 
 ## Lesson 1: hear the contact
 
@@ -29,7 +29,7 @@ The clip covers `[60,120)`. Contact is **clip frame 30**. Check the tick there a
 
 ## Lesson 2: turn a rim into a volume · Scene3D
 
-Use a MetalRT-capable Mac or Linux. [Celadon](../../../src/examples/flagship/celadon.blood) already ships in `src/examples/flagship/` (a reference copy also lives at [examples/celadon.blood](../examples/celadon.blood)).
+Use a MetalRT-capable Mac or Linux. [Celadon](https://github.com/anomalyco/bloodshot/blob/dev/src/examples/flagship/celadon.blood) already ships in `src/examples/flagship/` (a reference copy also lives at [examples/celadon.blood](../examples/celadon.blood)).
 
 ```sh
 ./scripts/bloodshot params celadon
@@ -56,6 +56,6 @@ Compare all three `f57.png` files. A wider key spreads the same flux across more
 
 ## Start your own film
 
-Copy one lesson to `src/examples/flagship/<name>.blood`. Use a unique short name, `namespace bloodshot.<name>`, a leading `///` sentence, a new title and distinct `target/` output names (including the relay WAV). The [leaf batch](../../../src/package.blood) uses `src/examples/**/*.blood`, so `src/examples/studies/` and multi-file films need no manifest edits. For a larger film, put the entry point in `src/examples/<group>/<name>/main.blood` (`namespace bloodshot.<name>`, starting with `a`–`z`) with `*.blood` helper files in the same folder or nested subdirectories (`main.blood` belongs only at the film root). `src/sim/` holds reusable simulation solvers.
+Copy one lesson to `src/examples/flagship/<name>.blood`. Use a unique short name, `namespace bloodshot.<name>`, a leading `///` sentence, a new title and distinct `target/` output names (including the relay WAV). The [leaf batch](https://github.com/anomalyco/bloodshot/blob/dev/src/package.blood) uses `src/examples/**/*.blood`, so `src/examples/studies/` and multi-file films need no manifest edits. For a larger film, put the entry point in `src/examples/<group>/<name>/main.blood` (`namespace bloodshot.<name>`, starting with `a`–`z`) with `*.blood` helper files in the same folder or nested subdirectories (`main.blood` belongs only at the film root). `src/sim/` holds reusable simulation solvers.
 
-Follow the example's Blood syntax (pinned in [scripts/install-toolchain.sh](../../../scripts/install-toolchain.sh) and [scripts/BLOOD_SHA](../../../scripts/BLOOD_SHA)): `let` bindings, `mut` at a mutable argument, `move` when handing over an owner, an explicit trailing `?` on tail-return `fails` expressions (even inside a function that already declares `fails { ... }`), and `provide { bloodshot.FilmHost }` ([run_film](../../../src/host/commands/run_film.blood)) in `main`. Closures use braces (`{ x => ... }`), not Rust-style `|x| ...`; write helpers as `priv fn`, or bind a capture-free code pointer with `let f: fn(T) -> R = { x => ... }` (capturing closures cannot be stored in local bindings; `A -> B` is for borrowed, non-escaping callbacks). Build measurements, assets, geometry, simulation and audio once. Hand the rig to `Scene` and evaluate it from `sample.t_ns` in `Painter.draw`. Keep generated files under `target/`. [Expose the decisions you expect to revisit](iteration.md#give-a-film-controls).
+Follow the example's Blood syntax (pinned in [scripts/install-toolchain.sh](https://github.com/anomalyco/bloodshot/blob/dev/scripts/install-toolchain.sh) and [scripts/BLOOD_SHA](https://github.com/anomalyco/bloodshot/blob/dev/scripts/BLOOD_SHA)): `let` bindings, `mut` at a mutable argument, `move` when handing over an owner, an explicit trailing `?` on tail-return `fails` expressions (even inside a function that already declares `fails { ... }`), and `provide { bloodshot.FilmHost }` ([run_film](https://github.com/anomalyco/bloodshot/blob/dev/src/host/commands/run_film.blood)) in `main`. Closures use braces (`{ x => ... }`), not Rust-style `|x| ...`; write helpers as `priv fn`, or bind a capture-free code pointer with `let f: fn(T) -> R = { x => ... }` (capturing closures cannot be stored in local bindings; `A -> B` is for borrowed, non-escaping callbacks). Build measurements, assets, geometry, simulation and audio once. Hand the rig to `Scene` and evaluate it from `sample.t_ns` in `Painter.draw`. Keep generated files under `target/`. [Expose the decisions you expect to revisit](iteration.md#give-a-film-controls).

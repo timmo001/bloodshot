@@ -30,18 +30,18 @@ Try a smug version. Keep contact and result fixed. Remove the failed push, appro
 
 | Need | Use |
 |---|---|
-| One hinge | [LayerTransform.about](../../../src/stage/layer/transform.blood) at the hinge. Layer angles are degrees. |
-| Connected pieces | [rig_fk](../../../src/character/rig/bones.blood) composes bones parent first, radians from +X toward +Y. `ik_two_bone` takes root, target, two lengths and `TwoBoneOptions`. Choose the bend side; test full extension and a target at the shoulder. |
-| A soft drawing | [PuppetMesh.bind](../../../src/character/rig/puppet.blood) fixes the triangles. Supply absolute targets or bone poses. [PuppetWarp.bind](../../../src/stage/puppet.blood) retains UVs. Call `Stage.layer_puppet` inside a layer. Cover the whole drawing: only the mesh survives deformation. |
-| A take | [BVH import](../../../src/character/mesh/bvh.blood), [retargeting](../../../src/character/solve/retarget.blood), [foot planting](../../../src/character/solve/ground.blood), or `./scripts/bloodshot performance mocap` (version-1 takes at 10–120 fps, **0.25–120 s**, minimum `max(4, ceil(fps / 4) + 1)` frames). Preserve joint IDs and the neutral pose. Check units before smoothing local rotations. |
-| Joints on a graphic | [Performer](../../../src/stage/performer.blood) projects metres, Y up, +Z forward, into stage points. A joint behind the eye returns `.None`. |
-| A rigid face with inserts | [Ceramic](../../../src/sim/fracture/ceramic.blood) separates the shell, eyes and expression. Sample both shutter ends. |
+| One hinge | [LayerTransform.about](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/layer/transform.blood) at the hinge. Layer angles are degrees. |
+| Connected pieces | [rig_fk](https://github.com/anomalyco/bloodshot/blob/dev/src/character/rig/bones.blood) composes bones parent first, radians from +X toward +Y. `ik_two_bone` takes root, target, two lengths and `TwoBoneOptions`. Choose the bend side; test full extension and a target at the shoulder. |
+| A soft drawing | [PuppetMesh.bind](https://github.com/anomalyco/bloodshot/blob/dev/src/character/rig/puppet.blood) fixes the triangles. Supply absolute targets or bone poses. [PuppetWarp.bind](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/puppet.blood) retains UVs. Call `Stage.layer_puppet` inside a layer. Cover the whole drawing: only the mesh survives deformation. |
+| A take | [BVH import](https://github.com/anomalyco/bloodshot/blob/dev/src/character/mesh/bvh.blood), [retargeting](https://github.com/anomalyco/bloodshot/blob/dev/src/character/solve/retarget.blood), [foot planting](https://github.com/anomalyco/bloodshot/blob/dev/src/character/solve/ground.blood), or `./scripts/bloodshot performance mocap` (version-1 takes at 10–120 fps, **0.25–120 s**, minimum `max(4, ceil(fps / 4) + 1)` frames). Preserve joint IDs and the neutral pose. Check units before smoothing local rotations. |
+| Joints on a graphic | [Performer](https://github.com/anomalyco/bloodshot/blob/dev/src/stage/performer.blood) projects metres, Y up, +Z forward, into stage points. A joint behind the eye returns `.None`. |
+| A rigid face with inserts | [Ceramic](https://github.com/anomalyco/bloodshot/blob/dev/src/sim/fracture/ceramic.blood) separates the shell, eyes and expression. Sample both shutter ends. |
 
 ## Eyes and speech
 
 Match pupil spacing, lid shapes and profile at comparable focal lengths. Aim both eyes at one world target. Move the gaze first, then the head. Try a 2–3 frame close, 0–1 closed and 4–6 to reopen at 60 fps. Let the upper lid do more work.
 
-Mark closures and stressed vowels against the actual take. M/B/P need lip contact; F/V need teeth near the lower lip. Carry a vowel across the middle of a word. The [viseme study](../../../src/character/rig/viseme.blood) maps timed English words to twelve shapes and a blink track. This makes one second of cues with the default 50 ms visual lead:
+Mark closures and stressed vowels against the actual take. M/B/P need lip contact; F/V need teeth near the lower lip. Carry a vowel across the middle of a word. The [viseme study](https://github.com/anomalyco/bloodshot/blob/dev/src/character/rig/viseme.blood) maps timed English words to twelve shapes and a blink track. This makes one second of cues with the default 50 ms visual lead:
 
 ```blood
 priv fn mouth() -> Vec<bloodshot.viseme.FaceCue> {
